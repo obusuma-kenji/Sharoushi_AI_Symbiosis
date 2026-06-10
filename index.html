@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>社労士業務の未来 ― AIエージェントと「止まらない事務所」 | kenjispark AI士業ラボ</title>
+<meta name="description" content="AIエージェントとBPaaSで、社労士業務を「手続き」から「顧問業務」へ。属人化を脱し、止まらない事務所を設計するための資料・動画・音声をまとめました。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FBF4EA;          /* やわらかな生成り */
+    --bg-soft: #F6E8D8;     /* 淡いアプリコット */
+    --card: #FFFDF9;
+    --ink: #4A3F35;         /* 焦げ茶の文字色 */
+    --ink-soft: #7A6C5D;
+    --accent: #E2793A;      /* あたたかなオレンジ */
+    --accent-deep: #C95F22;
+    --teal: #2E8B84;        /* 補助色(BPaaSセクション) */
+    --line: #EAD9C3;
+    --radius: 18px;
+    --shadow: 0 6px 24px rgba(120, 84, 48, .10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP', sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.9;
+    font-size:16px;
+  }
+  h1,h2,h3,.brand{font-family:'Zen Maru Gothic', sans-serif;}
+  img,video{max-width:100%;display:block;}
+  .container{max-width:1040px;margin:0 auto;padding:0 20px;}
+
+  /* ===== Header ===== */
+  header{
+    background:rgba(251,244,234,.92);
+    backdrop-filter:blur(8px);
+    position:sticky;top:0;z-index:50;
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .brand{font-weight:900;font-size:1.1rem;color:var(--accent-deep);letter-spacing:.04em;}
+  .nav-links{display:flex;gap:22px;list-style:none;}
+  .nav-links a{color:var(--ink-soft);text-decoration:none;font-size:.92rem;font-weight:500;transition:color .2s;}
+  .nav-links a:hover{color:var(--accent);}
+  @media(max-width:680px){.nav-links{display:none;}}
+
+  /* ===== Hero ===== */
+  .hero{
+    background:linear-gradient(160deg, var(--bg) 0%, var(--bg-soft) 100%);
+    padding:84px 0 72px;
+    text-align:center;
+  }
+  .hero .eyebrow{
+    display:inline-block;
+    background:#fff;
+    border:1px solid var(--line);
+    color:var(--accent-deep);
+    font-weight:700;font-size:.85rem;
+    padding:6px 18px;border-radius:999px;
+    margin-bottom:24px;letter-spacing:.06em;
+  }
+  .hero h1{
+    font-size:clamp(1.7rem, 4.2vw, 2.7rem);
+    font-weight:900;line-height:1.5;
+    margin-bottom:20px;
+  }
+  .hero h1 .accent{color:var(--accent);}
+  .hero p{
+    max-width:680px;margin:0 auto 36px;
+    color:var(--ink-soft);font-size:1.02rem;
+  }
+  .hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;text-decoration:none;
+    font-family:'Zen Maru Gothic',sans-serif;font-weight:700;
+    padding:14px 34px;border-radius:999px;font-size:1rem;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+  .btn-primary{background:var(--accent);color:#fff;}
+  .btn-outline{background:#fff;color:var(--accent-deep);border:2px solid var(--accent);}
+
+  /* ===== Section ===== */
+  section{padding:76px 0;}
+  .section-alt{background:var(--bg-soft);}
+  .section-head{text-align:center;margin-bottom:48px;}
+  .section-head .tag{
+    display:inline-block;font-weight:700;font-size:.82rem;
+    color:#fff;padding:4px 16px;border-radius:999px;margin-bottom:14px;letter-spacing:.08em;
+  }
+  .tag-orange{background:var(--accent);}
+  .tag-teal{background:var(--teal);}
+  .section-head h2{font-size:clamp(1.4rem,3vw,2rem);font-weight:900;line-height:1.5;}
+  .section-head p{color:var(--ink-soft);max-width:640px;margin:14px auto 0;}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .card + .card{margin-top:36px;}
+  .card-pad{padding:28px;}
+  .card h3{font-size:1.15rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+  .card h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none;}
+  .teal-theme .card h3::before{background:var(--teal);}
+
+  .media-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start;}
+  @media(max-width:820px){.media-grid{grid-template-columns:1fr;}}
+
+  video{border-radius:12px;background:#000;width:100%;}
+  audio{width:100%;margin-top:6px;}
+  .note{font-size:.85rem;color:var(--ink-soft);margin-top:10px;}
+
+  .infographic-wrap{padding:18px;background:#fff;}
+  .infographic-wrap img{border-radius:10px;border:1px solid var(--line);}
+
+  .pdf-frame{width:100%;height:600px;border:none;display:block;background:#fff;}
+  @media(max-width:680px){.pdf-frame{height:440px;}}
+  .pdf-fallback{padding:14px 28px;background:#FFF7EC;border-top:1px solid var(--line);font-size:.88rem;color:var(--ink-soft);}
+  .pdf-fallback a{color:var(--accent-deep);font-weight:700;}
+
+  /* ===== Point list ===== */
+  .points{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;}
+  @media(max-width:820px){.points{grid-template-columns:1fr;}}
+  .point{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:26px 24px;box-shadow:var(--shadow);
+  }
+  .point .icon{font-size:1.9rem;margin-bottom:10px;}
+  .point h3{font-size:1.05rem;font-weight:700;margin-bottom:8px;}
+  .point p{font-size:.92rem;color:var(--ink-soft);}
+
+  /* ===== CTA ===== */
+  .cta{
+    background:linear-gradient(150deg, var(--accent) 0%, var(--accent-deep) 100%);
+    color:#fff;text-align:center;border-radius:var(--radius);
+    padding:56px 28px;
+  }
+  .cta h2{font-size:clamp(1.3rem,2.8vw,1.8rem);font-weight:900;margin-bottom:14px;}
+  .cta p{opacity:.95;margin-bottom:30px;}
+  .cta .btn{background:#fff;color:var(--accent-deep);}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:36px 0;text-align:center;
+    color:var(--ink-soft);font-size:.85rem;
+  }
+  footer .brand{display:block;margin-bottom:8px;font-size:1rem;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <span class="brand">kenjispark AI士業ラボ</span>
+    <ul class="nav-links">
+      <li><a href="#agent">AIエージェント</a></li>
+      <li><a href="#bpaas">止まらない事務所</a></li>
+      <li><a href="#docs">資料(PDF)</a></li>
+      <li><a href="#contact">お問い合わせ</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<div class="hero">
+  <div class="container">
+    <span class="eyebrow">社労士 × AI × BPaaS</span>
+    <h1>「手続き」から「顧問」へ。<br><span class="accent">止まらない事務所</span>を、いっしょに設計しませんか。</h1>
+    <p>AIエージェントが定型業務を支え、プロセス分業が属人化リスクを断ち切る。社労士事務所のこれからの働き方を、動画・音声・図解・資料でわかりやすくまとめました。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#agent">まずは動画で見る</a>
+      <a class="btn btn-outline" href="#docs">資料を読む</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 3つのポイント ===== -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <h2>この特集でお伝えしたい3つのこと</h2>
+    </div>
+    <div class="points">
+      <div class="point">
+        <div class="icon">🤖</div>
+        <h3>AIは「処理」、人は「保証と顧問」</h3>
+        <p>定型的な手続きはAIエージェントに任せ、資格者は最終チェックと対人業務に集中。まずは業務時間30%削減を目指します。</p>
+      </div>
+      <div class="point">
+        <div class="icon">🏢</div>
+        <h3>担当制から「プロセス分業」へ</h3>
+        <p>担当制は平時に早く、有事に弱い。受付・入力・チェックを工程で分け、特定の人が抜けても止まらない仕組みをつくります。</p>
+      </div>
+      <div class="point">
+        <div class="icon">🌱</div>
+        <h3>小さく始めて、確実に定着</h3>
+        <p>すべてを一度に変える必要はありません。「1業務・1工程」の棚卸しから、無理のないステップで進めます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Section 1: AIエージェント ===== -->
+<section id="agent" class="section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag tag-orange">THEME 01</span>
+      <h2>AIエージェントで、社労士業務はこう変わる</h2>
+      <p>住民税通知書の取込から給与ソフトへの自動反映まで。「わずか30秒の指示」で完了する新しい実務フローを、動画と音声でご紹介します。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-pad media-grid">
+        <div>
+          <h3>解説動画:AIエージェントによる業務変革</h3>
+          <video controls preload="metadata" src="kubell_ai_agent_ultra_small.mp4"></video>
+          <p class="note">▶ 読み取りからシステム入力までの自動化の流れをコンパクトに解説しています。</p>
+        </div>
+        <div>
+          <h3>音声で聴く:AI給与計算が選ばれる理由</h3>
+          <audio controls preload="metadata">
+            <source src="ai_payroll_reason_small.m4a" type="audio/mp4">
+            お使いのブラウザは音声再生に対応していません。
+          </audio>
+          <p class="note">🎧 移動中や作業中に「ながら聴き」できる音声解説です。AIの「推論」とルールベースの「計算」の使い分けについてもお話ししています。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-pad">
+        <h3>図解:社労士業務の未来 ― 「手続き」から「顧問業務」へ</h3>
+      </div>
+      <div class="infographic-wrap">
+        <img src="AIエージェントによる社労士業務の変革.png" alt="社労士業務の未来:AIエージェントで手続きから顧問業務へ(インフォグラフィック)" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Section 2: BPaaS / 止まらない事務所 ===== -->
+<section id="bpaas" class="teal-theme">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag tag-teal">THEME 02</span>
+      <h2>属人化を脱して、「止まらない事務所」をつくる</h2>
+      <p>「この顧問先、あの人しか分からない…」をなくす。BPaaSを活用したプロセス分業で、有事に強い事務所を設計するための考え方です。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-pad media-grid">
+        <div>
+          <h3>解説動画:止まらない事務所のつくり方</h3>
+          <video controls preload="metadata" src="bpaas_nonstop_office_ultra_small.mp4"></video>
+          <p class="note">▶ 担当制の限界と、プロセス分業への転換ステップを動画で解説しています。</p>
+        </div>
+        <div>
+          <h3>音声で聴く:BPaaSと止まらない事務所</h3>
+          <audio controls preload="metadata">
+            <source src="bpaas_nonstop_office_small.m4a" type="audio/mp4">
+            お使いのブラウザは音声再生に対応していません。
+          </audio>
+          <p class="note">🎧 棚卸し・標準化・マニュアル化の3ステップを、ラジオ感覚でお聴きいただけます。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-pad">
+        <h3>図解:属人化から「プロセス分業」への転換</h3>
+      </div>
+      <div class="infographic-wrap">
+        <img src="属人化からプロセス分業への転換.png" alt="「止まらない事務所」を作る:属人化からプロセス分業への転換(インフォグラフィック)" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Section 3: PDF資料 ===== -->
+<section id="docs" class="section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag tag-orange">DOCUMENTS</span>
+      <h2>じっくり読める詳細資料(PDF)</h2>
+      <p>セミナーや所内勉強会でもそのままお使いいただける、スライド形式の詳細資料です。ページ内で閲覧できます。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-pad">
+        <h3>資料①:「手続」から「顧問」へ ― 社労士とAIが創る新しい業務プロセス</h3>
+      </div>
+      <iframe class="pdf-frame" src="Sharoushi_AI_Symbiosis.pdf" title="社労士とAIが創る新しい業務プロセス(PDF)"></iframe>
+      <div class="pdf-fallback">表示されない場合は <a href="Sharoushi_AI_Symbiosis.pdf" target="_blank" rel="noopener">こちらからPDFを開く</a>(新しいタブで開きます)</div>
+    </div>
+
+    <div class="card">
+      <div class="card-pad">
+        <h3>資料②:Designing the Unstoppable Office ― 止まらない事務所を設計する</h3>
+      </div>
+      <iframe class="pdf-frame" src="Designing_the_Unstoppable_Office.pdf" title="止まらない事務所を設計する(PDF)"></iframe>
+      <div class="pdf-fallback">表示されない場合は <a href="Designing_the_Unstoppable_Office.pdf" target="_blank" rel="noopener">こちらからPDFを開く</a>(新しいタブで開きます)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="cta">
+      <h2>まずは「1業務」から、ご相談ください</h2>
+      <p>どこが属人化しているのか、何をAIに任せられるのか。<br>貴所の業務に合わせて、無理のない一歩をご提案します。</p>
+      <a class="btn" href="mailto:info@cocodesmile.com">お問い合わせはこちら</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span class="brand">おぶすま社会保険労務士事務所 / kenjispark AI士業ラボ</span>
+    <p>埼玉県熊谷市 ― 外国人雇用・労務顧問・AI業務自動化</p>
+    <p>&copy; 2026 kenjispark AI士業ラボ. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
